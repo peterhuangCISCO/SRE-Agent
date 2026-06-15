@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SRE Agent</title>
+    <link rel="stylesheet" href="app.css?v=5" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SRE</div>
+          <div class="brand-text">SRE Agent</div>
+        </div>
+
+        <button id="newChatBtn" class="new-chat">
+          <span class="plus">+</span> New chat
+        </button>
+
+        <div class="nav-pills">
+          <button class="nav-pill active" data-view="chat">Chats</button>
+          <button class="nav-pill" data-view="reports">Reports</button>
+        </div>
+
+        <div id="sessionsGroup">
+          <div class="sessions-head">Recent</div>
+          <ul id="sessionList" class="sessions"></ul>
+        </div>
+
+        <div id="reportsGroup" class="hidden">
+          <div class="sessions-head">Saved reports</div>
+          <ul id="reportList" class="sessions"></ul>
+        </div>
+
+        <button id="openSettingsBtn" class="settings-link">
+          <span class="gear">⚙</span> Settings
+        </button>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-top">
+          <div class="chat-top-title" id="chatTitle">New chat</div>
+          <div class="chat-top-actions">
+            <div class="chat-top-model" id="modelBadge">model: not set</div>
+            <button id="generateReportBtn" class="report-btn" title="Generate SRE report">
+              <span>⤓</span> Generate report
+            </button>
+          </div>
+        </header>
+
+        <div id="chatView" class="view active">
+          <div id="chatWindow" class="messages"></div>
+          <div class="composer-wrap">
+            <form id="chatForm" class="composer">
+              <textarea
+                id="chatInput"
+                class="composer-input"
+                placeholder="Message SRE Agent…"
+                rows="1"
+              ></textarea>
+              <button id="sendBtn" type="submit" class="send-btn" aria-label="Send">↑</button>
+            </form>
+            <div class="composer-hint">Read-only Splunk MCP evidence</div>
+          </div>
+        </div>
+
+        <div id="reportsView" class="view">
+          <div id="reportDetail" class="report-detail">
+            <div class="empty-state">
+              <div class="empty-logo">SRE</div>
+              <h1>SRE reports</h1>
+              <p>Generate a report from any chat, then select it on the left to read the full write-up.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="settingsOverlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Settings</h2>
+          <button id="closeSettingsBtn" class="icon-btn">✕</button>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-pane="modelPane">Model</button>
+        </div>
+
+        <div class="modal-body">
+          <section id="modelPane" class="pane active">
+            <label class="field">
+              <span>OpenAI-compatible Base URL</span>
+              <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+            </label>
+            <label class="field">
+              <span>Model</span>
+              <input id="modelName" type="text" placeholder="gpt-4.1-mini" />
+            </label>
+            <label class="field">
+              <span>Model API Key <em id="modelKeyState"></em></span>
+              <input id="modelApiKey" type="password" placeholder="Leave blank to keep current" />
+            </label>
+            <hr />
+            <label class="field">
+              <span>Splunk MCP Endpoint</span>
+              <input id="mcpEndpoint" type="text" placeholder="https://host:8089/services/mcp" />
+            </label>
+            <label class="field">
+              <span>Splunk MCP Token <em id="mcpTokenState"></em></span>
+              <input id="mcpToken" type="password" placeholder="Leave blank to keep current" />
+            </label>
+            <div class="tool-card">
+              <div class="tool-card-head">
+                <div>
+                  <div class="tool-name">Observability mode</div>
+                  <div class="tool-desc">The assistant uses configured Splunk MCP searches for service health, anomaly detection, and operational response evidence.</div>
+                </div>
+              </div>
+            </div>
+            <button id="saveModelBtn" class="primary">Save settings</button>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script>
+      var i18n_register = window.i18n_register || function () {};
+      window.i18n_register = i18n_register;
+    </script>
+    <script src="app.js?v=5"></script>
+  </body>
+</html>

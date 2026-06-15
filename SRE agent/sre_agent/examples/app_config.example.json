@@ -1,0 +1,11 @@
+{
+  "base_url": "https://api.openai.com/v1",
+  "model": "gpt-4.1-mini",
+  "model_timeout_seconds": 300,
+  "mcp_endpoint": "https://127.0.0.1:8089/services/mcp",
+  "notes": [
+    "Replace these placeholders in the SRE Agent Settings UI.",
+    "Do not commit real model API keys, MCP tokens, or Splunk credentials.",
+    "Secrets are saved through Splunk storage/passwords by the app."
+  ]
+}
